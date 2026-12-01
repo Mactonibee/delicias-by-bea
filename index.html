@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Tag Manager (GTM-P734NS9Q): solo se carga si el visitante acepta las cookies de estadísticas (aviso de cookies al pie) -->
+<script>
+function dbbCargarGTM(){if(window.dbbGTM)return;window.dbbGTM=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P734NS9Q');}
+try{if(localStorage.getItem('dbb-cookies')==='si')dbbCargarGTM();}catch(e){}
+</script>
+<!-- End Google Tag Manager -->
 <title>Delicias by Bea — Pastelería polaca artesanal en Les Corts, Barcelona</title>
 <!-- Fuentes alojadas en la propia web (fonts/): sin conexiones a Google y con precarga -->
 <link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -808,6 +818,14 @@
     .langs button{padding:0 5px;min-width:30px;min-height:34px;font-size:.66rem}
   }
 
+  /* ---------- Aviso de cookies ---------- */
+  .cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:150;max-width:520px;margin:0 auto;background:var(--crema);color:var(--chocolate);border:1px solid var(--dorado);border-radius:14px;box-shadow:0 10px 30px rgba(46,32,24,.18);padding:18px 20px;font-size:.95rem;line-height:1.5}
+  .cookies a{color:var(--amapola);text-decoration:underline}
+  .cookies-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .cookies-btns button{flex:1 1 120px;font:inherit;font-weight:600;padding:10px 14px;border-radius:999px;cursor:pointer;border:1.5px solid var(--amapola)}
+  .cookies-btns .ck-si{background:var(--amapola);color:var(--crema)}
+  .cookies-btns .ck-no{background:transparent;color:var(--amapola)}
+  .footer-legal button{background:none;border:0;border-bottom:1px solid rgba(201,154,91,.4);color:inherit;font:inherit;cursor:pointer;padding:0}
 </style>
 <script>
 /* ===== FECHAS DE LA CAMPAÑA DE NAVIDAD — cambia solo esto =====
@@ -1499,11 +1517,18 @@ if(new Date()>=new Date(TEMPORADA.finCampana)) document.getElementById('navidad'
     <div class="brand">delicias <em>by</em> bea</div>
     <div>
       <div data-i18n="foot">©2026 Delicias by Bea · Travessera de les Corts 303 · Barcelona</div>
-      <div class="footer-legal"><a href="legal.html" data-i18n="footLegal">Aviso legal y privacidad</a></div>
+      <div class="footer-legal"><a href="legal.html" data-i18n="footLegal">Aviso legal y privacidad</a> · <button type="button" onclick="dbbCookies(true)" data-i18n="ckFoot">Cookies</button></div>
     </div>
   </div>
 </footer>
 
+<div class="cookies" id="avisoCookies" role="dialog" aria-live="polite" aria-labelledby="ckTxt" hidden>
+  <p id="ckTxt" data-i18n="ckTxt">Me gustaría saber cuánta gente visita la web con Google Analytics, que usa cookies. ¿Me das permiso? Más información en la <a href="legal.html#cookies">política de cookies</a>.</p>
+  <div class="cookies-btns">
+    <button type="button" class="ck-no" onclick="dbbCookies('no')" data-i18n="ckNo">Rechazar</button>
+    <button type="button" class="ck-si" onclick="dbbCookies('si')" data-i18n="ckSi">Aceptar</button>
+  </div>
+</div>
 <a class="wa-flotante" id="waBtn" href="https://wa.me/34722117695?text=Hola%20Bea%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.13 15.08l-.3-.18-3.1.82.83-3.03-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.4c-.2 0-.5.07-.75.35-.26.28-.98.96-.98 2.34s1 2.71 1.14 2.9c.14.19 1.95 3.1 4.8 4.22 2.37.93 2.85.75 3.36.7.52-.05 1.66-.68 1.9-1.33.23-.66.23-1.22.16-1.34-.07-.12-.26-.19-.54-.33-.28-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.63.14-.19.28-.72.91-.88 1.1-.17.19-.33.21-.61.07-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.5.14-.16.19-.28.28-.47.1-.19.05-.35-.02-.5-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.47-.63-.48h-.54z"/></svg>
 </a>
@@ -1519,7 +1544,7 @@ if(new Date()>=new Date(TEMPORADA.finCampana)) document.getElementById('navidad'
 
 <script>
 const I = {
-  es:{nav0:"Inicio",nav1:"El obrador",nav2:"Quién soy",nav3:"Galería",nav4:"Encargos",
+  es:{ckTxt:"Me gustaría saber cuánta gente visita la web con Google Analytics, que usa cookies. ¿Me das permiso? Más información en la <a href=\"legal.html#cookies\">política de cookies</a>.",ckSi:"Aceptar",ckNo:"Rechazar",ckFoot:"Cookies",nav0:"Inicio",nav1:"El obrador",nav2:"Quién soy",nav3:"Galería",nav4:"Encargos",
     eyebrow:"Obrador artesanal · Les Corts, Barcelona",
     h1:"Sabores de Polonia, <em>horneados</em> en el corazón de Barcelona",
     hsub:"Pastelería tradicional polaca y postres de hoy, horneados cada mañana con ingredientes de proximidad.",
@@ -1595,7 +1620,7 @@ const I = {
     nlPh:"Tu correo electrónico",nlBtn:"Apuntarme",nlPriv:"Respeto tu privacidad. Sin spam, solo dulces novedades.",nlOk:"¡Gracias! Te avisaré de las próximas novedades.",
     foot:"©2026 Delicias by Bea · Travessera de les Corts 303 · Barcelona",footLegal:"Aviso legal y privacidad",
     waMsg:"Hola Bea, me gustaría hacer un encargo.",waLbl:"Escribir por WhatsApp",revLink:"Reseñas de clientes en Google"},
-  ca:{nav0:"Inici",nav1:"L'obrador",nav2:"Qui sóc",nav3:"Galeria",nav4:"Encàrrecs",
+  ca:{ckTxt:"M'agradaria saber quanta gent visita la web amb Google Analytics, que fa servir galetes. Em dones permís? Més informació a la <a href=\"legal.html#cookies\">política de galetes</a>.",ckSi:"Acceptar",ckNo:"Rebutjar",ckFoot:"Galetes",nav0:"Inici",nav1:"L'obrador",nav2:"Qui sóc",nav3:"Galeria",nav4:"Encàrrecs",
     eyebrow:"Obrador artesanal · Les Corts, Barcelona",
     h1:"Sabors de Polònia, <em>enfornats</em> al cor de Barcelona",
     hsub:"Pastisseria tradicional polonesa i postres d'avui, enfornats cada matí amb ingredients de proximitat.",
@@ -1671,7 +1696,7 @@ const I = {
     nlPh:"El teu correu electrònic",nlBtn:"Apuntar-m'hi",nlPriv:"Respecto la teva privacitat. Sense spam, només dolces novetats.",nlOk:"Gràcies! T'avisaré de les pròximes novetats.",
     foot:"©2026 Delicias by Bea · Travessera de les Corts 303 · Barcelona",footLegal:"Avís legal i privacitat",
     waMsg:"Hola Bea, m'agradaria fer un encàrrec.",waLbl:"Escriure per WhatsApp",revLink:"Ressenyes de clients a Google"},
-  en:{nav0:"Home",nav1:"The bakery",nav2:"About me",nav3:"Gallery",nav4:"Orders",
+  en:{ckTxt:"I'd love to know how many people visit the site, using Google Analytics, which uses cookies. May I? More details in the <a href=\"legal.html#cookies\">cookie policy</a>.",ckSi:"Accept",ckNo:"Decline",ckFoot:"Cookies",nav0:"Home",nav1:"The bakery",nav2:"About me",nav3:"Gallery",nav4:"Orders",
     eyebrow:"Artisan pâtisserie · Les Corts, Barcelona",
     h1:"Flavors of Poland, <em>baked</em> in the heart of Barcelona",
     hsub:"Traditional Polish pastry and today's desserts, baked fresh every morning with local ingredients.",
@@ -1747,7 +1772,7 @@ const I = {
     nlPh:"Your email address",nlBtn:"Sign me up",nlPriv:"I respect your privacy. No spam, just sweet news.",nlOk:"Thank you! I'll let you know about what's next.",
     foot:"©2026 Delicias by Bea · Travessera de les Corts 303 · Barcelona",footLegal:"Legal notice & privacy",
     waMsg:"Hi Bea, I'd like to place an order.",waLbl:"Message on WhatsApp",revLink:"Customer reviews on Google"},
-  pl:{nav0:"Start",nav1:"Pracownia",nav2:"O mnie",nav3:"Galeria",nav4:"Zamówienia",
+  pl:{ckTxt:"Chciałabym wiedzieć, ile osób odwiedza stronę, dzięki Google Analytics, które używa plików cookie. Czy mogę? Więcej w <a href=\"legal.html#cookies\">polityce cookies</a> (po hiszpańsku).",ckSi:"Akceptuję",ckNo:"Odrzucam",ckFoot:"Cookies",nav0:"Start",nav1:"Pracownia",nav2:"O mnie",nav3:"Galeria",nav4:"Zamówienia",
     eyebrow:"Rzemieślnicza pracownia · Les Corts, Barcelona",
     h1:"Smaki Polski, <em>wypiekane</em> w sercu Barcelony",
     hsub:"Tradycyjne polskie wypieki i nowoczesne desery, przygotowywane każdego ranka z lokalnych składników.",
@@ -1856,6 +1881,25 @@ function setLang(l){
   try{l=localStorage.getItem('dbb-lang')}catch(e){}
   if(!l||!['es','ca','en','pl'].includes(l)) l='es';
   if(l!=='es') setLang(l);
+})();
+
+/* Aviso de cookies: Google Analytics (vía Tag Manager) solo se carga si el visitante acepta. */
+function dbbCookies(v){
+  const av=document.getElementById('avisoCookies');
+  if(v===true){av.hidden=false;return;}
+  try{localStorage.setItem('dbb-cookies',v)}catch(e){}
+  av.hidden=true;
+  if(v==='si') dbbCargarGTM();
+  else if(window.dbbGTM){
+    /* retirar el permiso: borrar las cookies de Analytics y recargar sin Tag Manager */
+    document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(/^_ga/.test(n)){['','.'+location.hostname.replace(/^www\./,'')].forEach(dm=>{document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(dm?';domain='+dm:'')})}});
+    location.reload();
+  }
+}
+(function(){
+  let v=null;
+  try{v=localStorage.getItem('dbb-cookies')}catch(e){}
+  if(v!=='si'&&v!=='no') document.getElementById('avisoCookies').hidden=false;
 })();
 
 /* WhatsApp flotante: aparece al bajar un poco */
