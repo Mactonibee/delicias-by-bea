@@ -817,7 +817,7 @@
    finCampana:     a partir de este momento la sección de Navidad desaparece
    abiertoExtra:   días que normalmente se cierra (miércoles) pero esta vez se abre
    decoHasta:      hasta esta fecha se ve la decoración navideña de toda la web */
-var TEMPORADA={cierreEncargos:'2026-11-30',completo:false,ultimaFecha:'2026-12-23',finCampana:'2026-12-23T17:00:00',abiertoExtra:['2026-12-23'],decoHasta:'2027-01-07T00:00:00'};
+var TEMPORADA={cierreEncargos:'2026-11-30',completo:false,ultimaFecha:'2026-12-24',finCampana:'2026-12-24T14:00:00',abiertoExtra:['2026-12-23'],decoHasta:'2027-01-07T00:00:00'};
 if(new Date()<new Date(TEMPORADA.decoHasta)) document.documentElement.classList.add('navidad');
 </script>
 </head>
@@ -994,8 +994,8 @@ if(new Date()<new Date(TEMPORADA.decoHasta)) document.documentElement.classList.
     <h2 id="navTitle" data-i18n="navTitle">Navidad polaca, horneada en Les Corts</h2>
     <p class="temporada-intro" data-i18n="navIntro">Este año, tu mesa de Navidad también puede saber a Polonia. Horneamos cada especialidad por encargo y en pequeñas cantidades, con el mismo cariño de siempre.</p>
     <div class="temporada-info">
-      <span data-i18n="navInfo1">Encargos hasta el 30 de noviembre o hasta completar la capacidad de producción del obrador</span>
-      <span data-i18n="navInfo2">Entregas el 23 de diciembre, de 11:00 a 17:00</span>
+      <span data-i18n="navInfo2">Entregas el 23 de diciembre, de 11:00 a 17:00, y el 24 de diciembre, de 11:00 a 14:00</span>
+      <span data-i18n="navInfo3">Del 20 al 22 de diciembre el obrador estará cerrado: ¡estoy preparando con mucho cariño todos vuestros encargos!</span>
     </div>
   </div>
 
@@ -1565,7 +1565,7 @@ const I = {
     formOk:"¡Gracias! He recibido tu encargo y te responderé muy pronto.",fSending:"Enviando…",fErr:"No se ha podido enviar. Inténtalo de nuevo o escríbeme a deliciasbybea@gmail.com.",
     navEye:"Navidad 2026",navTitle:"Navidad polaca, horneada en Les Corts",
     navIntro:"Este año, tu mesa de Navidad también puede saber a Polonia. Horneamos cada especialidad por encargo y en pequeñas cantidades, con el mismo cariño de siempre.",
-    navInfo1:"Encargos hasta el 30 de noviembre o hasta completar la capacidad de producción del obrador",navInfo2:"Entregas el 23 de diciembre, de 11:00 a 17:00",
+    navInfo2:"Entregas el 23 de diciembre, de 11:00 a 17:00, y el 24 de diciembre, de 11:00 a 14:00",navInfo3:"Del 20 al 22 de diciembre el obrador estará cerrado: ¡estoy preparando con mucho cariño todos vuestros encargos!",
     navD1:"Rollo brioche con semillas de amapola.",
     navD3:"Gingerbread polaco.",
     navD4:"Tarta de nueces caramelizadas.",
@@ -1641,7 +1641,7 @@ const I = {
     formOk:"Gràcies! He rebut el teu encàrrec i et respondré ben aviat.",fSending:"Enviant…",fErr:"No s'ha pogut enviar. Torna-ho a provar o escriu-me a deliciasbybea@gmail.com.",
     navEye:"Nadal 2026",navTitle:"Nadal polonès, enfornat a Les Corts",
     navIntro:"Aquest any, la teva taula de Nadal també pot tenir gust de Polònia. Enfornem cada especialitat per encàrrec i en petites quantitats, amb el mateix afecte de sempre.",
-    navInfo1:"Encàrrecs fins al 30 de novembre o fins a completar la capacitat de producció de l'obrador",navInfo2:"Entregues el 23 de desembre, d'11:00 a 17:00",
+    navInfo2:"Entregues el 23 de desembre, d'11:00 a 17:00, i el 24 de desembre, d'11:00 a 14:00",navInfo3:"Del 20 al 22 de desembre l'obrador estarà tancat: estic preparant amb molt d'afecte tots els vostres encàrrecs!",
     navD1:"Rotlle de brioix amb llavors de rosella.",
     navD3:"Pa d'espècies polonès (gingerbread).",
     navD4:"Pastís de nous caramel·litzades.",
@@ -1717,7 +1717,7 @@ const I = {
     formOk:"Thank you! I've received your order and will reply very soon.",fSending:"Sending…",fErr:"Something went wrong. Please try again or email me at deliciasbybea@gmail.com.",
     navEye:"Christmas 2026",navTitle:"A Polish Christmas, baked in Les Corts",
     navIntro:"This year, your Christmas table can taste of Poland too. Every speciality is baked to order in small batches, with the same love as always.",
-    navInfo1:"Orders until 30 November, or until the bakery's production capacity is full",navInfo2:"Pick-up on 23 December, 11 am – 5 pm",
+    navInfo2:"Pick-up on 23 December, 11 am – 5 pm, and 24 December, 11 am – 2 pm",navInfo3:"The bakery will be closed from 20 to 22 December — I'm busy baking all your orders with lots of love!",
     navD1:"Brioche roll with poppy seeds.",
     navD3:"Polish gingerbread.",
     navD4:"Caramelised nut cake.",
@@ -1793,7 +1793,7 @@ const I = {
     formOk:"Dziękuję! Otrzymałam Twoje zamówienie i wkrótce odpowiem.",fSending:"Wysyłanie…",fErr:"Nie udało się wysłać. Spróbuj ponownie lub napisz na deliciasbybea@gmail.com.",
     navEye:"Święta 2026",navTitle:"Smak polskich Świąt w Les Corts",
     navIntro:"W tym roku Twój świąteczny stół może smakować jak w Polsce. Każdy wypiek przygotowujemy na zamówienie, w małych ilościach i z tą samą miłością co zawsze.",
-    navInfo1:"Zamówienia do 30 listopada lub do wyczerpania mocy przerobowych",navInfo2:"Odbiór 23 grudnia, w godz. 11:00–17:00",
+    navInfo2:"Odbiór 23 grudnia, w godz. 11:00–17:00, oraz 24 grudnia, w godz. 11:00–14:00",navInfo3:"Od 20 do 22 grudnia pracownia będzie zamknięta – z miłością przygotowuję wszystkie Wasze zamówienia!",
     navD1:"Drożdżowa rolada z makiem.",
     navD3:"Piernik według staropolskiej receptury.",
     navD4:"Ciasto z karmelizowanymi orzechami.",
