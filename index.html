@@ -412,7 +412,7 @@
   .alergias-nota a{color:var(--amapola);font-weight:600;font-style:normal}
 
   /* ---------- Oferta de temporada (Navidad) ---------- */
-  /* Sección reutilizable: para Pascua, Sant Joan, etc. solo cambian textos, carta y fechas (TEMPORADA en el script). */
+  /* Sección reutilizable: para cada campaña solo cambian textos, carta y fechas (TEMPORADA en el script). */
   .temporada{max-width:1200px;margin:0 auto;padding:96px 24px}
   .temporada-head{text-align:center;max-width:62ch;margin:0 auto 72px}
   .temporada-head .eyebrow{
@@ -444,7 +444,7 @@
   .carta-desc{font-size:.92rem;color:var(--chocolate-suave);line-height:1.5;margin-top:3px}
   .carta-medida{color:var(--dorado-texto);font-weight:600;font-size:.82rem;white-space:nowrap;margin-left:4px}
   .carta-bandeja{margin-top:4px;font-size:.84rem;font-style:italic;color:var(--dorado-texto);line-height:1.45}
-  html[lang="pl"] .carta-desc [data-i18n^="navD"]{display:none} /* en polaco el nombre ya describe el postre */
+  html[lang="pl"] .carta-pl{display:none} /* en polaco el título ya es el nombre polaco */
   html[lang="pl"] .carta-desc .carta-medida{margin-left:0}
   .carta-ast{color:var(--dorado-texto);margin-left:1px}
   .carta-nota{grid-column:1/-1;margin:-26px 0 0;font-size:.84rem;font-style:italic;color:var(--dorado-texto)}
@@ -810,14 +810,14 @@
 
 </style>
 <script>
-/* ===== FECHAS DE LA CAMPAÑA DE NAVIDAD — cambia solo esto =====
-   cierreEncargos: último día en que se aceptan pedidos de Navidad
-   completo:       ponlo a true si el obrador se llena antes: cierra los encargos al momento
-   ultimaFecha:    día de entrega de los encargos de Navidad (el único que se puede elegir)
-   finCampana:     a partir de este momento la sección de Navidad desaparece
-   abiertoExtra:   días que normalmente se cierra (miércoles) pero esta vez se abre
-   decoHasta:      hasta esta fecha se ve la decoración navideña de toda la web */
-var TEMPORADA={cierreEncargos:'2026-11-30',completo:false,ultimaFecha:'2026-12-24',finCampana:'2026-12-24T14:00:00',abiertoExtra:['2026-12-23'],decoHasta:'2027-01-07T00:00:00'};
+/* ===== TEMPORADA — cambia solo esto =====
+   cierreEncargos: último día en que se aceptan pedidos de la campaña
+   completo:       ponlo a true si el obrador se llena antes: cierra la campaña al momento
+   ultimaFecha:    día de entrega de los encargos de la campaña
+   finCampana:     a partir de este momento la sección de la campaña desaparece
+   abiertoExtra:   miércoles (día de cierre) en que excepcionalmente se abre, p. ej. ['2026-12-23']
+   decoHasta:      desde este momento desaparece la decoración navideña de toda la web */
+var TEMPORADA={cierreEncargos:'2026-12-29',completo:false,ultimaFecha:'2026-12-31',finCampana:'2026-12-31T16:00:00',abiertoExtra:[],decoHasta:'2027-01-07T00:00:00'};
 if(new Date()<new Date(TEMPORADA.decoHasta)) document.documentElement.classList.add('navidad');
 </script>
 </head>
@@ -958,15 +958,8 @@ if(new Date()<new Date(TEMPORADA.decoHasta)) document.documentElement.classList.
   </div>
 </section>
 
-<!-- ============================================================
-     OFERTA DE TEMPORADA · NAVIDAD 2026
-     ➜ Se oculta SOLA al terminar la campaña y el formulario deja de
-       aceptar pedidos de Navidad al pasar la fecha límite.
-       Fechas: objeto TEMPORADA en el script de justo debajo.
-     ➜ Para reutilizarla (Pascua, Sant Joan…): cambia textos (claves nav*),
-       la carta y las fechas de TEMPORADA.
-     ============================================================ -->
-<section class="temporada" id="navidad" aria-labelledby="navTitle">
+<!-- OFERTA DE TEMPORADA · FIN DE AÑO 2026 (fechas: objeto TEMPORADA en el <head>; textos: claves nav*). Se oculta sola. -->
+<section class="temporada" id="fin-de-ano" aria-labelledby="navTitle">
   <div class="temporada-cielo" aria-hidden="true">
     <span style="left:4%;top:6%;width:14px;height:14px;animation-delay:0s"><svg viewBox="0 0 20 20"><use href="#i-estrella"/></svg></span>
     <span style="left:12%;top:22%;width:9px;height:9px;animation-delay:1.2s"><svg viewBox="0 0 20 20"><use href="#i-estrella"/></svg></span>
@@ -989,13 +982,13 @@ if(new Date()<new Date(TEMPORADA.decoHasta)) document.documentElement.classList.
       <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l1.6 8.4L20 10l-8.4 1.6L10 20l-1.6-8.4L0 10l8.4-1.6z"/><path d="M10 3.5l1 5.5 5.5 1-5.5 1-1 5.5-1-5.5L3.5 10l5.5-1z" transform="rotate(45 10 10)" opacity=".55"/><circle cx="10" cy="10" r="1.4" fill="var(--crema)"/></svg>
       <span class="linea"></span>
     </div>
-    <div class="eyebrow" data-i18n="navEye">Navidad 2026</div>
-    <span class="sub" lang="pl">Boże Narodzenie</span>
-    <h2 id="navTitle" data-i18n="navTitle">Navidad polaca, horneada en Les Corts</h2>
-    <p class="temporada-intro" data-i18n="navIntro">Este año, tu mesa de Navidad también puede saber a Polonia. Horneamos cada especialidad por encargo y en pequeñas cantidades, con el mismo cariño de siempre.</p>
+    <div class="eyebrow" data-i18n="navEye">Fin de Año 2026</div>
+    <span class="sub" lang="pl">Sylwester</span>
+    <h2 id="navTitle" data-i18n="navTitle">Un fin de año dulce</h2>
+    <p class="temporada-intro" data-i18n="navIntro">Despide el año con un postre hecho a mano. Preparamos cada especialidad por encargo y en pequeñas cantidades, con el mismo cariño de siempre.</p>
     <div class="temporada-info">
-      <span data-i18n="navInfo2">Entregas el 23 de diciembre, de 11:00 a 17:00, y el 24 de diciembre, de 11:00 a 14:00</span>
-      <span data-i18n="navInfo3">Del 20 al 22 de diciembre el obrador estará cerrado: ¡estoy preparando con mucho cariño todos vuestros encargos!</span>
+      <span data-i18n="navInfo1">Encargos hasta el 29 de diciembre</span>
+      <span data-i18n="navInfo2">Entregas el 31 de diciembre, de 9:00 a 16:00</span>
     </div>
   </div>
 
@@ -1004,17 +997,13 @@ if(new Date()<new Date(TEMPORADA.decoHasta)) document.documentElement.classList.
     <div class="carta-grupo">
       <ul class="carta-lista">
         <li>
-          <div class="carta-fila"><span class="carta-nombre" lang="pl">Rolada makowa</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">35&nbsp;€<span class="carta-ast" aria-hidden="true">*</span></span></div>
-          <p class="carta-desc"><span data-i18n="navD1">Rollo brioche con semillas de amapola.</span> <span class="carta-medida">30 cm</span></p>
-        </li>
-        <li>
-          <div class="carta-fila"><span class="carta-nombre" lang="pl">Piernik staropolski</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">20&nbsp;€ / 40&nbsp;€<span class="carta-ast" aria-hidden="true">*</span></span></div>
-          <p class="carta-desc"><span data-i18n="navD3">Gingerbread polaco.</span> <span class="carta-medida">14 cm / 28 cm</span></p>
-        </li>
-        <li>
-          <div class="carta-fila"><span class="carta-nombre" lang="pl">Orzechowiec</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">60&nbsp;€</span></div>
-          <p class="carta-desc"><span data-i18n="navD4">Tarta de nueces caramelizadas.</span> <span class="carta-medida">24×35 cm</span></p>
+          <div class="carta-fila"><span class="carta-nombre" data-i18n="navD1">Tarta de nueces caramelizadas</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">60&nbsp;€</span></div>
+          <p class="carta-desc"><span class="carta-pl" lang="pl">Orzechowiec</span> <span class="carta-medida">24×35 cm</span></p>
           <p class="carta-bandeja" data-i18n="navBandeja">Precio por bandeja, para unas 16–20 porciones. También en media bandeja o en cuartos.</p>
+        </li>
+        <li>
+          <div class="carta-fila"><span class="carta-nombre" data-i18n="navD2">Nube de frambuesa</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">20&nbsp;€ / 40&nbsp;€ / 80&nbsp;€</span></div>
+          <p class="carta-desc"><span class="carta-pl" lang="pl">Malinowa chmurka</span> <span class="carta-medida" data-i18n="navM2">5 / 10 / 20 porciones</span></p>
         </li>
       </ul>
     </div>
@@ -1022,31 +1011,29 @@ if(new Date()<new Date(TEMPORADA.decoHasta)) document.documentElement.classList.
     <div class="carta-grupo">
       <ul class="carta-lista">
         <li>
-          <div class="carta-fila"><span class="carta-nombre" lang="pl">Sernik krakowski</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">60&nbsp;€</span></div>
-          <p class="carta-desc"><span data-i18n="navD5">Tarta de queso estilo Cracovia.</span> <span class="carta-medida">24×35 cm</span></p>
-          <p class="carta-bandeja" data-i18n="navBandeja">Precio por bandeja, para unas 16–20 porciones. También en media bandeja o en cuartos.</p>
+          <div class="carta-fila"><span class="carta-nombre" data-i18n="navD3">Tarta de queso vasca</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio">30&nbsp;€</span></div>
+          <p class="carta-desc"><span class="carta-pl" lang="pl">Sernik baskijski</span> <span class="carta-medida" data-i18n="navM3">8–10 porciones</span></p>
         </li>
         <li>
-          <div class="carta-fila"><span class="carta-nombre" lang="pl">Biszkopt czekoladowy z musem czekoladowym</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio"><span data-i18n="navDesde">desde</span>&nbsp;18&nbsp;€</span></div>
-          <p class="carta-desc"><span data-i18n="navD6">Bizcocho de chocolate con mousse de chocolate.</span> <span class="carta-medida" data-i18n="navM6">4 porciones</span></p>
+          <div class="carta-fila"><span class="carta-nombre" data-i18n="navD4">Tarta tiramisú</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio"><span data-i18n="navDesde">desde</span>&nbsp;16&nbsp;€</span></div>
+          <p class="carta-desc"><span class="carta-pl" lang="pl">Ciasto tiramisu</span> <span class="carta-medida" data-i18n="navM4">4 porciones</span></p>
         </li>
         <li>
-          <div class="carta-fila"><span class="carta-nombre" lang="pl">Szarlotka królewska</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio"><span data-i18n="navDesde">desde</span>&nbsp;16&nbsp;€</span></div>
-          <p class="carta-desc"><span data-i18n="navD7">Tarta de manzana con crema de nata.</span> <span class="carta-medida" data-i18n="navM6">4 porciones</span></p>
+          <div class="carta-fila"><span class="carta-nombre" data-i18n="navD5">Postre individual en vaso</span><span class="carta-puntos" aria-hidden="true"></span><span class="carta-precio"><span data-i18n="navDesde">desde</span>&nbsp;4,50&nbsp;€</span></div>
+          <p class="carta-desc"><span class="carta-pl" lang="pl">Deser w pucharku</span> <span class="carta-medida" data-i18n="navM5">precio por unidad</span></p>
+          <p class="carta-bandeja" data-i18n="navSabores">Panacotta con frutos del bosque · Tiramisú · Gelatina de fruta tricolor · Tres chocolates</p>
         </li>
       </ul>
     </div>
-    <p class="carta-nota" data-i18n="navLim">* Unidades limitadas</p>
   </div>
 
   <div class="temporada-cta reveal">
-    <a class="btn" id="navCta" href="#contacto" onclick="pedirTemporada()" data-i18n="navCta">Encarga tu Navidad</a>
-    <p class="temporada-cerrado" id="navCerrado" data-i18n="navClosed" hidden>Los encargos de Navidad ya están cerrados. ¡Gracias!</p>
+    <a class="btn" id="navCta" href="#contacto" onclick="pedirTemporada()" data-i18n="navCta">Encarga tu fin de año</a>
+    <p class="temporada-cerrado" id="navCerrado" data-i18n="navClosed" hidden>Los encargos de fin de año ya están cerrados. ¡Gracias!</p>
   </div>
 </section>
 <script>
-/* Fechas de la campaña: objeto TEMPORADA en el <head> */
-if(new Date()>=new Date(TEMPORADA.finCampana)) document.getElementById('navidad').hidden=true;
+if(new Date()>=new Date(TEMPORADA.finCampana)) document.getElementById('fin-de-ano').hidden=true;
 </script>
 
 <section class="valores">
@@ -1443,8 +1430,6 @@ if(new Date()>=new Date(TEMPORADA.finCampana)) document.getElementById('navidad'
         <label class="sr-only" for="tipoEncargo" data-i18n="fTypeDef">¿Qué tipo de encargo?*</label>
         <select name="tipo" id="tipoEncargo" onchange="ajustarFechaMin()" required>
           <option value="" disabled selected data-i18n="fTypeDef">¿Qué tipo de encargo?*</option>
-          <!-- Opción de campaña: se elimina sola al pasar la fecha límite (ver TEMPORADA) -->
-          <option value="navidad" data-i18n="fTypeNav">Pedido de Navidad</option>
           <option value="personalizada" data-i18n="fTypeCustom">Tarta personalizada (boda, cumpleaños…)</option>
           <option value="reposteria" data-i18n="fTypeOther">Repostería tradicional / de vitrina</option>
           <option value="empresa" data-i18n="fTypeBiz">Empresas / eventos</option>
@@ -1563,20 +1548,7 @@ const I = {
     fDate2:"La repostería se pide con 2 días de antelación mínima.",
     fDateWed:"Los miércoles cerramos — elige otro día, por favor.",
     formOk:"¡Gracias! He recibido tu encargo y te responderé muy pronto.",fSending:"Enviando…",fErr:"No se ha podido enviar. Inténtalo de nuevo o escríbeme a deliciasbybea@gmail.com.",
-    navEye:"Navidad 2026",navTitle:"Navidad polaca, horneada en Les Corts",
-    navIntro:"Este año, tu mesa de Navidad también puede saber a Polonia. Horneamos cada especialidad por encargo y en pequeñas cantidades, con el mismo cariño de siempre.",
-    navInfo2:"Entregas el 23 de diciembre, de 11:00 a 17:00, y el 24 de diciembre, de 11:00 a 14:00",navInfo3:"Del 20 al 22 de diciembre el obrador estará cerrado: ¡estoy preparando con mucho cariño todos vuestros encargos!",
-    navD1:"Rollo brioche con semillas de amapola.",
-    navD3:"Gingerbread polaco.",
-    navD4:"Tarta de nueces caramelizadas.",
-    navD5:"Tarta de queso estilo Cracovia.",
-    navD6:"Bizcocho de chocolate con mousse de chocolate.",
-    navD7:"Tarta de manzana con crema de nata.",
-    navM6:"4 porciones",navLim:"* Unidades limitadas",navBandeja:"Precio por bandeja, para unas 16–20 porciones. También en media bandeja o en cuartos.",navDesde:"desde",
-    navCta:"Encarga tu Navidad",navClosed:"Los encargos de Navidad ya están cerrados. ¡Gracias!",navFull:"Hemos completado la capacidad de producción del obrador. ¡Gracias por vuestra confianza!",
-    fTypeNav:"Pedido de Navidad",
-    fDateNav:"Encargos hasta el 30 de noviembre. Entrega: 23 de diciembre, de 11:00 a 17:00.",
-    fDateNavMax:"Los encargos de Navidad se entregan solo el 23 de diciembre.",
+    navEye:"Fin de Año 2026",navTitle:"Un fin de año dulce",navIntro:"Despide el año con un postre hecho a mano. Preparamos cada especialidad por encargo y en pequeñas cantidades, con el mismo cariño de siempre.",navInfo1:"Encargos hasta el 29 de diciembre",navInfo2:"Entregas el 31 de diciembre, de 9:00 a 16:00",navD1:"Tarta de nueces caramelizadas",navD2:"Nube de frambuesa",navD3:"Tarta de queso vasca",navD4:"Tarta tiramisú",navD5:"Postre individual en vaso",navSabores:"Panacotta con frutos del bosque · Tiramisú · Gelatina de fruta tricolor · Tres chocolates",navM2:"5 / 10 / 20 porciones",navM3:"8–10 porciones",navM4:"4 porciones",navM5:"precio por unidad",navBandeja:"Precio por bandeja, para unas 16–20 porciones. También en media bandeja o en cuartos.",navDesde:"desde",navCta:"Encarga tu fin de año",navClosed:"Los encargos de fin de año ya están cerrados. ¡Gracias!",navFull:"Hemos completado la capacidad de producción del obrador. ¡Gracias por vuestra confianza!",
     ingEye:"De dónde viene cada bocado",ingTitle:"Ingredientes con nombre y apellidos",
     ingIntro:"Crecí viendo a mi madre elegir cada ingrediente con cuidado, y esa manía buena se me quedó. Por eso compro cerca, de temporada, y no escondo nada detrás de un atajo industrial: lo bueno se nota en el primer bocado.",
     ing1t:"Mantequilla y lácteos",ing1p:"Mantequilla y derivados de la leche de verdad: naturales, sin aditivos ni variantes.",
@@ -1639,20 +1611,7 @@ const I = {
     fDate2:"La pastisseria es demana amb 2 dies d'antelació mínima.",
     fDateWed:"Els dimecres tanquem — tria un altre dia, si us plau.",
     formOk:"Gràcies! He rebut el teu encàrrec i et respondré ben aviat.",fSending:"Enviant…",fErr:"No s'ha pogut enviar. Torna-ho a provar o escriu-me a deliciasbybea@gmail.com.",
-    navEye:"Nadal 2026",navTitle:"Nadal polonès, enfornat a Les Corts",
-    navIntro:"Aquest any, la teva taula de Nadal també pot tenir gust de Polònia. Enfornem cada especialitat per encàrrec i en petites quantitats, amb el mateix afecte de sempre.",
-    navInfo2:"Entregues el 23 de desembre, d'11:00 a 17:00, i el 24 de desembre, d'11:00 a 14:00",navInfo3:"Del 20 al 22 de desembre l'obrador estarà tancat: estic preparant amb molt d'afecte tots els vostres encàrrecs!",
-    navD1:"Rotlle de brioix amb llavors de rosella.",
-    navD3:"Pa d'espècies polonès (gingerbread).",
-    navD4:"Pastís de nous caramel·litzades.",
-    navD5:"Pastís de formatge estil Cracòvia.",
-    navD6:"Pa de pessic de xocolata amb mousse de xocolata.",
-    navD7:"Pastís de poma amb crema de nata.",
-    navM6:"4 porcions",navLim:"* Unitats limitades",navBandeja:"Preu per safata, per a unes 16–20 porcions. També en mitja safata o en quarts.",navDesde:"des de",
-    navCta:"Encarrega el teu Nadal",navClosed:"Els encàrrecs de Nadal ja estan tancats. Gràcies!",navFull:"Hem completat la capacitat de producció de l'obrador. Gràcies per la vostra confiança!",
-    fTypeNav:"Comanda de Nadal",
-    fDateNav:"Encàrrecs fins al 30 de novembre. Entrega: 23 de desembre, d'11:00 a 17:00.",
-    fDateNavMax:"Els encàrrecs de Nadal s'entreguen només el 23 de desembre.",
+    navEye:"Cap d'Any 2026",navTitle:"Un cap d'any dolç",navIntro:"Acomiada l'any amb unes postres fetes a mà. Preparem cada especialitat per encàrrec i en petites quantitats, amb el mateix afecte de sempre.",navInfo1:"Encàrrecs fins al 29 de desembre",navInfo2:"Entregues el 31 de desembre, de 9:00 a 16:00",navD1:"Pastís de nous caramel·litzades",navD2:"Núvol de gerds",navD3:"Pastís de formatge basc",navD4:"Pastís de tiramisú",navD5:"Postres individuals en got",navSabores:"Panna cotta amb fruits del bosc · Tiramisú · Gelatina de fruita tricolor · Tres xocolates",navM2:"5 / 10 / 20 porcions",navM3:"8–10 porcions",navM4:"4 porcions",navM5:"preu per unitat",navBandeja:"Preu per safata, per a unes 16–20 porcions. També en mitja safata o en quarts.",navDesde:"des de",navCta:"Encarrega el teu cap d'any",navClosed:"Els encàrrecs de cap d'any ja estan tancats. Gràcies!",navFull:"Hem completat la capacitat de producció de l'obrador. Gràcies per la vostra confiança!",
     ingEye:"D'on ve cada mos",ingTitle:"Ingredients amb nom i cognoms",
     ingIntro:"Vaig créixer veient la meva mare triar cada ingredient amb cura, i aquesta bona mania se'm va quedar. Per això compro a prop, de temporada, i no amago res darrere d'una drecera industrial: el que és bo es nota a la primera mossegada.",
     ing1t:"Mantega i lactis",ing1p:"Mantega i derivats de la llet de veritat: naturals, sense additius ni variants.",
@@ -1715,20 +1674,7 @@ const I = {
     fDate2:"Pastries must be ordered at least 2 days in advance.",
     fDateWed:"We're closed on Wednesdays — please choose another day.",
     formOk:"Thank you! I've received your order and will reply very soon.",fSending:"Sending…",fErr:"Something went wrong. Please try again or email me at deliciasbybea@gmail.com.",
-    navEye:"Christmas 2026",navTitle:"A Polish Christmas, baked in Les Corts",
-    navIntro:"This year, your Christmas table can taste of Poland too. Every speciality is baked to order in small batches, with the same love as always.",
-    navInfo2:"Pick-up on 23 December, 11 am – 5 pm, and 24 December, 11 am – 2 pm",navInfo3:"The bakery will be closed from 20 to 22 December — I'm busy baking all your orders with lots of love!",
-    navD1:"Brioche roll with poppy seeds.",
-    navD3:"Polish gingerbread.",
-    navD4:"Caramelised nut cake.",
-    navD5:"Kraków-style cheesecake.",
-    navD6:"Chocolate sponge with chocolate mousse.",
-    navD7:"Apple cake with fresh cream.",
-    navM6:"4 servings",navLim:"* Limited quantities",navBandeja:"Price per tray, serves about 16–20. Also available as a half or quarter tray.",navDesde:"from",
-    navCta:"Order for Christmas",navClosed:"Christmas orders are now closed. Thank you!",navFull:"The bakery's production capacity is now full. Thank you for your support!",
-    fTypeNav:"Christmas order",
-    fDateNav:"Orders until 30 November. Pick-up: 23 December, 11 am – 5 pm.",
-    fDateNavMax:"Christmas orders can only be collected on 23 December.",
+    navEye:"New Year's Eve 2026",navTitle:"A sweet New Year's Eve",navIntro:"See the year out with a handmade dessert. Every speciality is made to order in small batches, with the same love as always.",navInfo1:"Orders until 29 December",navInfo2:"Pick-up on 31 December, 9 am – 4 pm",navD1:"Caramelised nut cake",navD2:"Raspberry cloud",navD3:"Basque cheesecake",navD4:"Tiramisu cake",navD5:"Individual dessert in a glass",navSabores:"Panna cotta with forest fruits · Tiramisu · Three-colour fruit jelly · Three chocolates",navM2:"5 / 10 / 20 servings",navM3:"8–10 servings",navM4:"4 servings",navM5:"price per unit",navBandeja:"Price per tray, serves about 16–20. Also available as a half or quarter tray.",navDesde:"from",navCta:"Order for New Year's Eve",navClosed:"New Year's Eve orders are now closed. Thank you!",navFull:"The bakery's production capacity is now full. Thank you for your support!",
     ingEye:"Where every bite comes from",ingTitle:"Ingredients with a name and a story",
     ingIntro:"I grew up watching my mother choose every ingredient with care, and that good habit stuck with me. That's why I buy locally, in season, and hide nothing behind an industrial shortcut: you can taste the difference in the first bite.",
     ing1t:"Butter & dairy",ing1p:"Real butter and milk products: natural, with no additives or substitutes.",
@@ -1791,20 +1737,7 @@ const I = {
     fDate2:"Wypieki zamawiamy z min. 2-dniowym wyprzedzeniem.",
     fDateWed:"W środy jest zamknięte — wybierz inny dzień.",
     formOk:"Dziękuję! Otrzymałam Twoje zamówienie i wkrótce odpowiem.",fSending:"Wysyłanie…",fErr:"Nie udało się wysłać. Spróbuj ponownie lub napisz na deliciasbybea@gmail.com.",
-    navEye:"Święta 2026",navTitle:"Smak polskich Świąt w Les Corts",
-    navIntro:"W tym roku Twój świąteczny stół może smakować jak w Polsce. Każdy wypiek przygotowujemy na zamówienie, w małych ilościach i z tą samą miłością co zawsze.",
-    navInfo2:"Odbiór 23 grudnia, w godz. 11:00–17:00, oraz 24 grudnia, w godz. 11:00–14:00",navInfo3:"Od 20 do 22 grudnia pracownia będzie zamknięta – z miłością przygotowuję wszystkie Wasze zamówienia!",
-    navD1:"Drożdżowa rolada z makiem.",
-    navD3:"Piernik według staropolskiej receptury.",
-    navD4:"Ciasto z karmelizowanymi orzechami.",
-    navD5:"Sernik w stylu krakowskim.",
-    navD6:"Biszkopt czekoladowy przełożony musem czekoladowym.",
-    navD7:"Szarlotka z kremem śmietankowym.",
-    navM6:"4 porcje",navLim:"* Ilość ograniczona",navBandeja:"Cena za blachę, ok. 16–20 porcji. Dostępne także pół lub ćwierć blachy.",navDesde:"od",
-    navCta:"Zamów na Święta",navClosed:"Zamówienia świąteczne są już zamknięte. Dziękuję!",navFull:"Nasze moce przerobowe są już wyczerpane. Dziękujemy za zaufanie!",
-    fTypeNav:"Zamówienie świąteczne",
-    fDateNav:"Zamówienia do 30 listopada. Odbiór: 23 grudnia, w godz. 11:00–17:00.",
-    fDateNavMax:"Zamówienia świąteczne można odebrać tylko 23 grudnia.",
+    navEye:"Pożegnanie roku 2026",navTitle:"Słodki Sylwester",navIntro:"Pożegnaj stary rok ręcznie robionym deserem. Każdą specjalność przygotowujemy na zamówienie, w małych ilościach i z tą samą miłością co zawsze.",navInfo1:"Zamówienia do 29 grudnia",navInfo2:"Odbiór 31 grudnia, w godz. 9:00–16:00",navD1:"Orzechowiec",navD2:"Malinowa chmurka",navD3:"Sernik baskijski",navD4:"Ciasto tiramisu",navD5:"Deser w pucharku",navSabores:"Panna cotta z owocami leśnymi · Tiramisu · Trójkolorowa galaretka owocowa · Trzy czekolady",navM2:"5 / 10 / 20 porcji",navM3:"8–10 porcji",navM4:"4 porcje",navM5:"cena za sztukę",navBandeja:"Cena za blachę, ok. 16–20 porcji. Dostępne także pół lub ćwierć blachy.",navDesde:"od",navCta:"Zamów na Sylwestra",navClosed:"Zamówienia sylwestrowe są już zamknięte. Dziękuję!",navFull:"Nasze moce przerobowe są już wyczerpane. Dziękujemy za zaufanie!",
     ingEye:"Skąd pochodzi każdy kęs",ingTitle:"Starannie wybrane składniki",
     ingIntro:"Dorastałam, patrząc, jak mama starannie wybiera każdy składnik, i ten dobry nawyk został we mnie. Dlatego kupuję lokalnie, sezonowo i niczego nie ukrywam za przemysłowym skrótem: to, co dobre, czuć już przy pierwszym kęsie.",
     ing1t:"Masło i nabiał",ing1p:"Prawdziwe masło i produkty mleczne: naturalne, bez dodatków i zamienników.",
@@ -1966,26 +1899,16 @@ function fechaISO(d){
 }
 
 /* Campaña de temporada: cierra encargos al pasar la fecha límite */
-function temporadaAbierta(){
-  return !TEMPORADA.completo && fechaISO(new Date())<=TEMPORADA.cierreEncargos;
-}
 (function(){
-  const sec=document.getElementById('navidad');
-  if(!sec) return;
-  const opt=document.querySelector('#tipoEncargo option[value="navidad"]');
-  if(sec.hidden){if(opt) opt.remove();return;}
-  if(!temporadaAbierta()){
-    if(opt) opt.remove();
-    document.getElementById('navCta').hidden=true;
-    const cerrado=document.getElementById('navCerrado');
-    if(TEMPORADA.completo){cerrado.setAttribute('data-i18n','navFull');cerrado.textContent=t('navFull');}
-    cerrado.hidden=false;
-  }
+  if(!TEMPORADA.completo && fechaISO(new Date())<=TEMPORADA.cierreEncargos) return;
+  document.getElementById('navCta').hidden=true;
+  const cerrado=document.getElementById('navCerrado');
+  if(TEMPORADA.completo){cerrado.setAttribute('data-i18n','navFull');cerrado.textContent=t('navFull');}
+  cerrado.hidden=false;
 })();
-/* Botón de la sección: lleva al formulario con "Pedido de Navidad" ya elegido */
+/* Botón de la sección: lleva al formulario con "Repostería" ya elegida */
 function pedirTemporada(){
-  const sel=document.getElementById('tipoEncargo');
-  if(sel.querySelector('option[value="navidad"]')){sel.value='navidad';ajustarFechaMin();}
+  document.getElementById('tipoEncargo').value='reposteria';ajustarFechaMin();
 }
 
 function ajustarFechaMin(){
@@ -1995,16 +1918,11 @@ function ajustarFechaMin(){
   const txt=aviso.querySelector('.fecha-aviso-txt');
   const dias = tipo==='personalizada' ? 7 : (tipo==='reposteria'||tipo==='empresa') ? 2 : 0;
   aviso.classList.remove('alerta');
-  if(tipo==='navidad'){ // los encargos de Navidad se entregan un único día
-    campo.min=campo.max=TEMPORADA.ultimaFecha; campo.value=TEMPORADA.ultimaFecha;
-    txt.textContent=t('fDateNav'); return;
-  }
-  campo.removeAttribute('max');
   if(!dias){campo.removeAttribute('min');txt.textContent=t('fDateHelp');return;}
   const min=new Date();min.setDate(min.getDate()+dias);
   if(min.getDay()===3 && !TEMPORADA.abiertoExtra.includes(fechaISO(min))) min.setDate(min.getDate()+1); // miércoles cerrado: el primer día posible pasa al jueves
   campo.min=fechaISO(min);
-  if(campo.value && (campo.value < campo.min || (campo.max && campo.value > campo.max))) campo.value='';
+  if(campo.value && campo.value < campo.min) campo.value='';
   txt.textContent = dias===7 ? t('fDate7') : t('fDate2');
 }
 
@@ -2017,11 +1935,6 @@ function validarFecha(){
   const d=new Date(campo.value+'T12:00:00');
   if(d.getDay()===3 && !TEMPORADA.abiertoExtra.includes(campo.value)){ // miércoles: día de cierre de Bea (salvo aperturas especiales)
     txt.textContent=t('fDateWed');
-    aviso.classList.add('alerta');
-    return false;
-  }
-  if(document.getElementById('tipoEncargo').value==='navidad' && campo.value!==TEMPORADA.ultimaFecha){
-    txt.textContent=t('fDateNavMax');
     aviso.classList.add('alerta');
     return false;
   }
